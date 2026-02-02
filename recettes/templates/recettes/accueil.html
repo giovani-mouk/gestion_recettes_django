@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestion des Recettes</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; background-color: #f4f4f4; }
+        .container { max-width: 800px; margin: 0 auto; background-color: white; padding: 20px; border-radius: 8px; }
+        h1 { color: #333; text-align: center; }
+        .btn { display: inline-block; padding: 10px 20px; background-color: #007bff; color: white; text-decoration: none; border-radius: 5px; margin-bottom: 20px; }
+        .btn:hover { background-color: #0056b3; }
+        .recette-item { border: 1px solid #ddd; padding: 15px; margin-bottom: 10px; border-radius: 5px; }
+        .recette-item h3 { margin: 0 0 10px 0; color: #333; }
+        .recette-item p { margin: 5px 0; color: #666; }
+        .montant { font-weight: bold; color: #28a745; font-size: 1.2em; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Gestion des Recettes de Véhicules</h1>
+        <a href="{% url 'ajouter_recette' %}" class="btn">Ajouter une recette</a>
+        
+        {% if recettes %}
+            {% for recette in recettes %}
+                <div class="recette-item">
+                    <h3>{{ recette.immatriculation }} - {{ recette.nom_chauffeur }}</h3>
+                    <p>Date : {{ recette.date_recette|date:"d/m/Y" }}</p>
+                    <p class="montant">Montant : {{ recette.montant }} FCFA</p>
+                    <a href="{% url 'detail_recette' recette.id %}" class="btn">Voir détails</a>
+                </div>
+            {% endfor %}
+        {% else %}
+            <p>Aucune recette enregistrée pour le moment.</p>
+        {% endif %}
+    </div>
+</body>
+</html>

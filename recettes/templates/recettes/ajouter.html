@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ajouter une Recette</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; background-color: #f4f4f4; }
+        .container { max-width: 500px; margin: 0 auto; background-color: white; padding: 20px; border-radius: 8px; }
+        h1 { color: #333; text-align: center; }
+        .btn { display: inline-block; padding: 10px 20px; background-color: #007bff; color: white; text-decoration: none; border-radius: 5px; margin-bottom: 20px; }
+        .form-group { margin-bottom: 15px; }
+        label { display: block; margin-bottom: 5px; font-weight: bold; }
+        input[type="text"], input[type="number"], input[type="date"], textarea { width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 5px; box-sizing: border-box; }
+        .btn-submit { background-color: #28a745; color: white; padding: 12px 20px; border: none; border-radius: 5px; cursor: pointer; width: 100%; font-size: 16px; }
+        .btn-submit:hover { background-color: #218838; }
+        .error { color: #dc3545; font-size: 14px; margin-top: 5px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="{% url 'accueil' %}" class="btn">← Retour à l'accueil</a>
+        <h1>Ajouter une Recette</h1>
+        
+        <form method="post">
+            {% csrf_token %}
+            
+            <div class="form-group">
+                <label for="{{ form.montant.id_for_label }}">Montant (FCFA) :</label>
+                {{ form.montant }}
+                {% if form.montant.errors %}
+                    <div class="error">{{ form.montant.errors }}</div>
+                {% endif %}
+            </div>
+            
+            <div class="form-group">
+                <label for="{{ form.immatriculation.id_for_label }}">Immatriculation :</label>
+                {{ form.immatriculation }}
+                {% if form.immatriculation.errors %}
+                    <div class="error">{{ form.immatriculation.errors }}</div>
+                {% endif %}
+            </div>
+            
+            <div class="form-group">
+                <label for="{{ form.nom_chauffeur.id_for_label }}">Nom du chauffeur :</label>
+                {{ form.nom_chauffeur }}
+                {% if form.nom_chauffeur.errors %}
+                    <div class="error">{{ form.nom_chauffeur.errors }}</div>
+                {% endif %}
+            </div>
+            
+            <div class="form-group">
+                <label for="{{ form.date_recette.id_for_label }}">Date de la recette :</label>
+                {{ form.date_recette }}
+                {% if form.date_recette.errors %}
+                    <div class="error">{{ form.date_recette.errors }}</div>
+                {% endif %}
+            </div>
+            
+            <div class="form-group">
+                <label for="{{ form.note.id_for_label }}">Note (optionnel) :</label>
+                {{ form.note }}
+                {% if form.note.errors %}
+                    <div class="error">{{ form.note.errors }}</div>
+                {% endif %}
+            </div>
+            
+            <button type="submit" class="btn-submit">Enregistrer la recette</button>
+        </form>
+    </div>
+</body>
+</html>

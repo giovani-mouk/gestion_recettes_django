@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Détails de la Recette</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; background-color: #f4f4f4; }
+        .container { max-width: 600px; margin: 0 auto; background-color: white; padding: 20px; border-radius: 8px; }
+        h1 { color: #333; text-align: center; }
+        .btn { display: inline-block; padding: 10px 20px; background-color: #007bff; color: white; text-decoration: none; border-radius: 5px; margin-bottom: 20px; }
+        .detail-row { display: flex; margin-bottom: 10px; padding-bottom: 10px; border-bottom: 1px solid #eee; }
+        .detail-label { font-weight: bold; width: 200px; }
+        .detail-value { flex: 1; }
+        .montant { font-weight: bold; color: #28a745; font-size: 1.2em; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="{% url 'accueil' %}" class="btn">← Retour à l'accueil</a>
+        <h1>Détails de la Recette</h1>
+        
+        <div class="detail-row">
+            <div class="detail-label">Immatriculation :</div>
+            <div class="detail-value">{{ recette.immatriculation }}</div>
+        </div>
+        <div class="detail-row">
+            <div class="detail-label">Nom du chauffeur :</div>
+            <div class="detail-value">{{ recette.nom_chauffeur }}</div>
+        </div>
+        <div class="detail-row">
+            <div class="detail-label">Date de la recette :</div>
+            <div class="detail-value">{{ recette.date_recette|date:"d/m/Y" }}</div>
+        </div>
+        <div class="detail-row">
+            <div class="detail-label">Montant :</div>
+            <div class="detail-value montant">{{ recette.montant }} FCFA</div>
+        </div>
+        {% if recette.note %}
+        <div class="detail-row">
+            <div class="detail-label">Note :</div>
+            <div class="detail-value">{{ recette.note|linebreaks }}</div>
+        </div>
+        {% endif %}
+    </div>
+</body>
+</html>
